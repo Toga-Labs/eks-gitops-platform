@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Incident management dashboard">
+    <title>Incident Management | Operations</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">I</span>
+            <span>Incident Management</span>
+        </div>
+        <span class="environment">OPERATIONS</span>
+    </header>
+
+    <main class="container">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">OPERATIONS CENTRE</p>
+                <h1>Incident Dashboard</h1>
+                <p class="subtitle">
+                    Monitor, report and manage operational incidents.
+                </p>
+            </div>
+            <button class="primary-button" id="new-incident-button">
+                + New incident
+            </button>
+        </section>
+
+        <section class="summary-grid">
+            <article class="summary-card">
+                <p>Total incidents</p>
+                <strong id="total-count">0</strong>
+            </article>
+            <article class="summary-card">
+                <p>Open</p>
+                <strong id="open-count">0</strong>
+            </article>
+            <article class="summary-card">
+                <p>In progress</p>
+                <strong id="progress-count">0</strong>
+            </article>
+            <article class="summary-card">
+                <p>Resolved</p>
+                <strong id="resolved-count">0</strong>
+            </article>
+        </section>
+
+        <section class="incidents-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent incidents</h2>
+                    <p>Review and manage reported incidents.</p>
+                </div>
+                <button class="secondary-button" id="refresh-button">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="message" class="message" role="status"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Incident</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Reported</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incident-list">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Loading incidents...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="form-section" id="incident-form-section" hidden>
+            <div class="section-heading">
+                <div>
+                    <h2>Report an incident</h2>
+                    <p>Provide the details of the incident.</p>
+                </div>
+                <button class="secondary-button" id="close-form-button">
+                    Close
+                </button>
+            </div>
+
+            <form id="incident-form">
+                <label for="title">Incident title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    maxlength="150"
+                    placeholder="e.g. Production API unavailable"
+                    required
+                >
+
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    placeholder="Describe what happened..."
+                ></textarea>
+
+                <label for="severity">Severity</label>
+                <select id="severity" name="severity" required>
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                </select>
+
+                <button type="submit" class="primary-button">
+                    Submit incident
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        Incident Management Platform
+    </footer>
+</body>
+</html>
