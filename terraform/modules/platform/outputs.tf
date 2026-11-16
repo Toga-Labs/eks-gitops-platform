@@ -59,3 +59,8 @@ output "s3_bucket_name" {
   description = "Name of the S3 bucket for incident attachments"
   value       = aws_s3_bucket.attachments.bucket
 }
+
+output "github_actions_role_arn" {
+  description = "ARN of the IAM role used by GitHub Actions"
+  value       = aws_iam_role.github_actions.arn
+}

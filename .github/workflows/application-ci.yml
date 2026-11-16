@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   build:
@@ -29,14 +30,60 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
       - name: Build backend image
-        run: |
-          docker build \
-            -t incident-backend:ci \
-            ./app/backend
+        uses: docker/build-push-action@v7
+        with:
+          context: ./app/backend
+          load: true
+          tags: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:${{ github.sha }}
+
+      - name: Scan backend image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:${{ github.sha }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'HIGH,CRITICAL'
 
       - name: Build frontend image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./app/frontend
+          load: true
+          tags: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-frontend:${{ github.sha }}
+
+      - name: Scan frontend image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-frontend:${{ github.sha }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'HIGH,CRITICAL'
+
+      - name: Configure AWS credentials
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::913103947318:role/eks-gitops-dev-github-actions-role
+          aws-region: eu-west-2
+
+      - name: Login to Amazon ECR
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Push backend image to ECR
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
-          docker build \
-            -t incident-frontend:ci \
-            ./app/frontend
+          docker push 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:${{ github.sha }}
+
+      - name: Push frontend image to ECR
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          docker push 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-frontend:${{ github.sha }}
