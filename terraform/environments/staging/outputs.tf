@@ -1,3 +1,4 @@
+
 output "cluster_name" {
   description = "Name of the EKS cluster"
   value       = module.platform.cluster_name
@@ -13,7 +14,12 @@ output "vpc_id" {
   value       = module.platform.vpc_id
 }
 
-output "private_subnet_ids" {
+output "private_subnets" {
   description = "IDs of the private subnets"
-  value       = module.platform.private_subnet_ids
+  value       = module.platform.private_subnets
+}
+
+output "s3_bucket_name" {
+  description = "Name of the S3 bucket for incident attachments"
+  value       = module.platform.s3_bucket_name
 }

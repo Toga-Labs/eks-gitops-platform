@@ -1,23 +1,18 @@
 
-# Private subnets for the RDS database
-resource "aws_db_subnet_group" "postgres" {
-  name = "${var.cluster_name}-db-subnet-group"
+# PostgreSQL security group using the official security-group module
+module "postgres_security_group" {
+  source  = "terraform-aws-modules/security-group/aws//modules/postgresql"
+  version = "6.0.0"
 
-  subnet_ids = module.vpc.private_subnets
-
-  tags = {
-    Project     = "eks-gitops-platform"
-    Environment = var.environment
-    ManagedBy   = "Terraform"
-  }
-}
-
-# Security group for the PostgreSQL database
-resource "aws_security_group" "postgres" {
   name        = "${var.cluster_name}-postgres-sg"
   description = "Allow PostgreSQL access from EKS worker nodes"
   vpc_id      = module.vpc.vpc_id
 
+  # Only allow PostgreSQL connections from EKS worker nodes
+  ingress_referenced_security_group_id = {
+    eks_nodes = module.eks.node_security_group_id
+  }
+
   tags = {
     Project     = "eks-gitops-platform"
     Environment = var.environment
@@ -25,27 +20,16 @@ resource "aws_security_group" "postgres" {
   }
 }
 
-# Allow PostgreSQL connections from EKS worker nodes
-resource "aws_vpc_security_group_ingress_rule" "postgres" {
-  security_group_id = aws_security_group.postgres.id
 
-  referenced_security_group_id = module.eks.node_security_group_id
+# PostgreSQL database using the official RDS module
+module "postgres" {
+  source  = "terraform-aws-modules/rds/aws"
+  version = "7.2.2"
 
-  from_port   = 5432
-  to_port     = 5432
-  ip_protocol = "tcp"
-
-  description = "Allow PostgreSQL access from EKS worker nodes"
-}
-
-
-# PostgreSQL database for incident management
-resource "aws_db_instance" "postgres" {
   identifier = "${var.cluster_name}-postgres"
 
   engine         = "postgres"
   engine_version = "17"
-
   instance_class = "db.t3.micro"
 
   allocated_storage = 20
@@ -54,11 +38,18 @@ resource "aws_db_instance" "postgres" {
 
   db_name  = "incidentdb"
   username = "dbadmin"
+  port     = 5432
 
   manage_master_user_password = true
 
-  db_subnet_group_name   = aws_db_subnet_group.postgres.name
-  vpc_security_group_ids = [aws_security_group.postgres.id]
+  create_db_subnet_group          = true
+  db_subnet_group_name            = "${var.cluster_name}-db-subnet-group"
+  db_subnet_group_use_name_prefix = false
+  subnet_ids                      = module.vpc.private_subnets
+
+  vpc_security_group_ids = [
+    module.postgres_security_group.id
+  ]
 
   publicly_accessible = false
   multi_az            = false
@@ -66,8 +57,7 @@ resource "aws_db_instance" "postgres" {
   iam_database_authentication_enabled = true
 
   backup_retention_period = 1
-
-  skip_final_snapshot = true
+  skip_final_snapshot     = true
 
   tags = {
     Project     = "eks-gitops-platform"
