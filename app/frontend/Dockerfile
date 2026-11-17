@@ -1,5 +1,9 @@
+
 # Use the official Nginx image
 FROM nginx:stable-alpine
+
+# Update Alpine packages to receive available security fixes
+RUN apk upgrade --no-cache
 
 # Default backend hostname for local Docker testing
 ENV BACKEND_HOST=incident-backend
