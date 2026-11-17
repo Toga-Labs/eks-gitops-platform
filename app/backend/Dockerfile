@@ -8,7 +8,7 @@ WORKDIR /build
 RUN python -m venv /opt/venv
 
 # Upgrade pip inside the virtual environment
-RUN /opt/venv/bin/python -m pip install --no-cache-dir --upgrade pip==26.3
+RUN /opt/venv/bin/python -m pip install --no-cache-dir --upgrade pip==26.3 setuptools==78.1.1
 
 ENV PATH="/opt/venv/bin:$PATH"
 
@@ -27,7 +27,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Upgrade system-level pip
-RUN python -m pip install --no-cache-dir --upgrade pip==26.3
+RUN python -m pip install --no-cache-dir --upgrade pip==26.3 setuptools==78.1.1
 
 WORKDIR /app
 
