@@ -41,44 +41,6 @@ jobs:
           tags: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:${{ github.sha }}
 
       ###########
-
-      - name: Inspect pip bundled SBOM
-        run: |
-          IMAGE="913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:${{ github.sha }}"
-
-          docker run --rm --entrypoint python "$IMAGE" -c '
-          import json
-          from importlib.metadata import version
-          from pathlib import Path
-
-          path = "/opt/venv/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json"
-
-          print("Installed pip:", version("pip"))
-          print("Installed setuptools:", version("setuptools"))
-
-          with open(path) as file:
-              sbom = json.load(file)
-
-          print("SBOM format:", sbom.get("bomFormat"))
-          print("SBOM version:", sbom.get("specVersion"))
-          print("SBOM serial number:", sbom.get("serialNumber"))
-
-          for component in sbom.get("components", []):
-              if component.get("name") == "setuptools":
-                  print("SBOM setuptools version:", component.get("version"))
-
-          vendor = Path("/opt/venv/lib/python3.14/site-packages/pip/_vendor")
-          pkg_resources = vendor / "pkg_resources"
-
-          print("Vendored pkg_resources files:")
-          for file in pkg_resources.rglob("*.py"):
-              print(file.relative_to(vendor))
-
-          print(
-              "Vulnerable package_index.py exists:",
-              any(vendor.rglob("package_index.py"))
-          )
-          '
       - name: Scan backend image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:

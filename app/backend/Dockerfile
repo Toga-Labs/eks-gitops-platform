@@ -49,6 +49,13 @@ RUN useradd --create-home appuser
 # Copy the installed environment from the builder
 COPY --from=builder /opt/venv /opt/venv
 
+# Remove pip because it is only needed during the build
+RUN rm -rf /opt/venv/lib/python3.14/site-packages/pip \
+    /opt/venv/lib/python3.14/site-packages/pip-*.dist-info \
+    /opt/venv/bin/pip \
+    /opt/venv/bin/pip3 \
+    /opt/venv/bin/pip3.14
+
 # Copy application files
 COPY --chown=appuser:appuser app.py db.py s3.py schema.sql ./
 
