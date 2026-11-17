@@ -7,8 +7,8 @@ WORKDIR /build
 # Create an isolated Python environment
 RUN python -m venv /opt/venv
 
-# Upgrade pip to fix vulnerable bundled dependencies
-RUN python -m pip install --no-cache-dir --upgrade pip==26.3
+# Upgrade pip inside the virtual environment
+RUN /opt/venv/bin/python -m pip install --no-cache-dir --upgrade pip==26.3
 
 ENV PATH="/opt/venv/bin:$PATH"
 
@@ -25,6 +25,9 @@ FROM python:3.14-slim AS runtime
 RUN apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*
+
+# Upgrade system-level pip
+RUN python -m pip install --no-cache-dir --upgrade pip==26.3
 
 WORKDIR /app
 
