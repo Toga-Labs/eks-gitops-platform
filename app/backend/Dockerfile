@@ -7,6 +7,9 @@ WORKDIR /build
 # Create an isolated Python environment
 RUN python -m venv /opt/venv
 
+# Upgrade pip to fix vulnerable bundled dependencies
+RUN python -m pip install --no-cache-dir --upgrade pip==26.3
+
 ENV PATH="/opt/venv/bin:$PATH"
 
 # Install application dependencies
@@ -17,6 +20,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Stage 2: Production runtime
 FROM python:3.14-slim AS runtime
+
+# Apply Debian security updates
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
