@@ -48,19 +48,24 @@ jobs:
 
           docker run --rm --entrypoint python "$IMAGE" -c '
           import json
+          from importlib.metadata import version
 
           path = "/opt/venv/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json"
+
+          print("Installed pip:", version("pip"))
+          print("Installed setuptools:", version("setuptools"))
 
           with open(path) as file:
               sbom = json.load(file)
 
+          print("SBOM format:", sbom.get("bomFormat"))
+          print("SBOM version:", sbom.get("specVersion"))
+          print("SBOM serial number:", sbom.get("serialNumber"))
+
           for component in sbom.get("components", []):
               if component.get("name") == "setuptools":
-                  print("Name:", component.get("name"))
-                  print("Version:", component.get("version"))
+                  print("SBOM setuptools version:", component.get("version"))
           '
-
-
 
       - name: Scan backend image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
