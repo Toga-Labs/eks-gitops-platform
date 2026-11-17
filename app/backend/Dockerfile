@@ -7,8 +7,9 @@ WORKDIR /build
 # Create an isolated Python environment
 RUN python -m venv /opt/venv
 
-# Upgrade pip inside the virtual environment
-RUN /opt/venv/bin/python -m pip install --no-cache-dir --upgrade pip==26.3 setuptools==78.1.1
+# Upgrade Python packaging tools
+RUN /opt/venv/bin/python -m pip install --no-cache-dir \
+    --upgrade pip==26.3 wheel==0.46.2
 
 ENV PATH="/opt/venv/bin:$PATH"
 
@@ -16,6 +17,9 @@ ENV PATH="/opt/venv/bin:$PATH"
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
+
+# Check dependency compatibility
+RUN pip check
 
 
 # Stage 2: Production runtime
@@ -26,9 +30,6 @@ RUN apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*
 
-# Upgrade system-level pip
-RUN python -m pip install --no-cache-dir --upgrade pip==26.3 setuptools==78.1.1
-
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -38,7 +39,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 # Create a non-root application user
 RUN useradd --create-home appuser
 
-# Copy only the installed environment from the builder
+# Copy the installed environment from the builder
 COPY --from=builder /opt/venv /opt/venv
 
 # Copy application files
