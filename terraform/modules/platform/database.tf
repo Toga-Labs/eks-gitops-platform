@@ -28,10 +28,10 @@ module "postgres" {
 
   identifier = "${var.cluster_name}-postgres"
 
-  engine         = "postgres"
-  engine_version = "17"
-  instance_class = "db.t3.micro"
-  family = "postgres17"
+  engine            = "postgres"
+  engine_version    = "17"
+  instance_class    = "db.t3.micro"
+  family            = "postgres17"
   allocated_storage = 20
   storage_type      = "gp3"
   storage_encrypted = true
