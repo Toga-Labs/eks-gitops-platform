@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   terraform-checks:
@@ -49,9 +50,7 @@ jobs:
 
       - name: Validate Terraform configuration
         run: terraform validate
-      
-      - id: plan
-        run: terraform plan -no-color
+
   
   terraform-plan:
     name: Terraform Plan
