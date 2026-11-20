@@ -16,7 +16,7 @@ resource "aws_iam_role" "github_actions_app" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:Toga-Labs/eks-gitops-platform:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "repo:Toga-Labs@230755007/eks-gitops-platform@1453905200:ref:refs/heads/main"
         }
       }
     }]
@@ -46,7 +46,7 @@ resource "aws_iam_role" "github_actions_terraform_plan" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:Toga-Labs/eks-gitops-platform:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "repo:Toga-Labs@230755007/eks-gitops-platform@1453905200:ref:refs/heads/main"
         }
       }
     }]
