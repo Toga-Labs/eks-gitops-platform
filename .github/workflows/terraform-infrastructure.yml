@@ -75,7 +75,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::913103947318:role/eks-gitops-dev-github-actions-role
+          role-to-assume: arn:aws:iam::913103947318:role/eks-gitops-dev-github-actions-terraform-plan-role
           aws-region: eu-west-2
 
       - name: Initialize Terraform

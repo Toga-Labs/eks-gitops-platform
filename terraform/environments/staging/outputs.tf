@@ -24,7 +24,3 @@ output "s3_bucket_name" {
   value       = module.platform.s3_bucket_name
 }
 
-output "github_actions_role_arn" {
-  description = "ARN of the IAM role used by GitHub Actions"
-  value       = module.platform.github_actions_role_arn
-}

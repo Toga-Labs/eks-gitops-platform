@@ -1,0 +1,156 @@
+resource "aws_iam_role" "github_actions_app" {
+  name = "eks-gitops-dev-github-actions-app-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [{
+      Effect = "Allow"
+
+      Principal = {
+        Federated = aws_iam_openid_connect_provider.github_actions.arn
+      }
+
+      Action = "sts:AssumeRoleWithWebIdentity"
+
+      Condition = {
+        StringEquals = {
+          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+          "token.actions.githubusercontent.com:sub" = "repo:Toga-Labs/eks-gitops-platform:ref:refs/heads/main"
+        }
+      }
+    }]
+  })
+
+  tags = {
+    Project   = "eks-gitops-platform"
+    ManagedBy = "Terraform"
+  }
+}
+
+resource "aws_iam_role" "github_actions_terraform_plan" {
+  name = "eks-gitops-dev-github-actions-terraform-plan-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [{
+      Effect = "Allow"
+
+      Principal = {
+        Federated = aws_iam_openid_connect_provider.github_actions.arn
+      }
+
+      Action = "sts:AssumeRoleWithWebIdentity"
+
+      Condition = {
+        StringEquals = {
+          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+          "token.actions.githubusercontent.com:sub" = "repo:Toga-Labs/eks-gitops-platform:ref:refs/heads/main"
+        }
+      }
+    }]
+  })
+
+  tags = {
+    Project   = "eks-gitops-platform"
+    ManagedBy = "Terraform"
+  }
+}
+
+resource "aws_iam_role_policy" "github_actions_app_ecr" {
+  name = "github-actions-ecr-push"
+  role = aws_iam_role.github_actions_app.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ecr:GetAuthorizationToken"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:CompleteLayerUpload",
+          "ecr:InitiateLayerUpload",
+          "ecr:PutImage",
+          "ecr:UploadLayerPart"
+        ]
+        Resource = [
+          "arn:aws:ecr:eu-west-2:913103947318:repository/eks-gitops-dev-backend",
+          "arn:aws:ecr:eu-west-2:913103947318:repository/eks-gitops-dev-frontend"
+        ]
+      }
+    ]
+  })
+}
+
+
+# Allow GitHub Actions Terraform Plan role to access state files
+# and state locks for dev, staging and production environments.
+resource "aws_iam_role_policy" "github_actions_terraform_state" {
+  name = "github-actions-terraform-state"
+  role = aws_iam_role.github_actions_terraform_plan.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        # Allow Terraform to list objects in the three environment folders.
+        Effect = "Allow"
+        Action = [
+          "s3:ListBucket"
+        ]
+        Resource = "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318"
+
+        Condition = {
+          StringLike = {
+            "s3:prefix" = [
+              "dev/",
+              "dev/*",
+              "staging/",
+              "staging/*",
+              "prod/",
+              "prod/*"
+            ]
+          }
+        }
+      },
+      {
+        # Allow Terraform to read and write the environment state files.
+        # Deletion of state files is not permitted.
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject",
+          "s3:PutObject"
+        ]
+        Resource = [
+          "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/dev/terraform.tfstate",
+          "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/staging/terraform.tfstate",
+          "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/prod/terraform.tfstate"
+        ]
+      },
+      {
+        # Allow Terraform to create, read and release environment state locks.
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject",
+          "s3:PutObject",
+          "s3:DeleteObject"
+        ]
+        Resource = [
+          "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/dev/terraform.tfstate.tflock",
+          "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/staging/terraform.tfstate.tflock",
+          "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/prod/terraform.tfstate.tflock"
+        ]
+      }
+    ]
+  })
+}

@@ -82,7 +82,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::913103947318:role/eks-gitops-dev-github-actions-role
+          role-to-assume: arn:aws:iam::913103947318:role/eks-gitops-dev-github-actions-app-role
           aws-region: eu-west-2
 
       - name: Login to Amazon ECR
