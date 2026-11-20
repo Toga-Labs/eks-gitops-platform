@@ -8,6 +8,7 @@
 # Terraform variable files
 *.tfvars
 *.tfvars.json
+!terraform.tfvars
 
 # Terraform crash logs
 crash.log
