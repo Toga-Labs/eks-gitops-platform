@@ -1,3 +1,4 @@
+
 resource "aws_iam_role" "github_actions_app" {
   name = "eks-gitops-dev-github-actions-app-role"
 
@@ -91,7 +92,6 @@ resource "aws_iam_role_policy" "github_actions_app_ecr" {
   })
 }
 
-
 # Allow GitHub Actions Terraform Plan role to access state files
 # and state locks for dev, staging and production environments.
 resource "aws_iam_role_policy" "github_actions_terraform_state" {
@@ -150,6 +150,14 @@ resource "aws_iam_role_policy" "github_actions_terraform_state" {
           "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/staging/terraform.tfstate.tflock",
           "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/prod/terraform.tfstate.tflock"
         ]
+      },
+      {
+        # Allow Terraform to inspect the IAM role used by this workflow.
+        Effect = "Allow"
+        Action = [
+          "iam:GetRole"
+        ]
+        Resource = aws_iam_role.github_actions_terraform_plan.arn
       }
     ]
   })
