@@ -18,6 +18,12 @@ on:
       - ".github/workflows/terraform-infrastructure.yml"
 
   workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply Terraform changes to AWS?'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -82,4 +88,51 @@ jobs:
         run: terraform init -reconfigure
 
       - name: Generate Terraform plan
-        run: terraform plan -no-color
+        run: terraform plan -no-color -out=tfplan
+
+      - name: Upload Terraform plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan
+          path: terraform/environments/dev/tfplan
+          retention-days: 1
+  
+  terraform-apply:
+    name: Terraform Apply
+    runs-on: ubuntu-latest
+    needs: terraform-plan
+    if: github.event_name == 'workflow_dispatch' && inputs.apply
+
+    environment: 
+      name: dev
+
+    defaults:
+      run:
+        working-directory: terraform/environments/dev
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.1
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::913103947318:role/eks-gitops-dev-github-actions-terraform-plan-role
+          aws-region: eu-west-2
+
+      - name: Initialize Terraform
+        run: terraform init -reconfigure
+
+      - name: Download Terraform plan
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-plan
+          path: terraform/environments/dev
+
+      - name: Apply Terraform plan
+        run: terraform apply -no-color tfplan

@@ -158,7 +158,23 @@ resource "aws_iam_role_policy" "github_actions_terraform_state" {
           "iam:GetRole"
         ]
         Resource = aws_iam_role.github_actions_terraform_plan.arn
+      },
+      {
+        # Allow Terraform to read the EKS optimized AMI release version.
+        Effect = "Allow"
+        Action = [
+          "ssm:GetParameter"
+        ]
+        Resource = "arn:aws:ssm:eu-west-2::parameter/aws/service/eks/optimized-ami/1.37/amazon-linux-2023/x86_64/standard/recommended/release_version"
       }
     ]
   })
+}
+
+
+# Temporary AdministratorAccess for this environment.
+# should be replaced with a tested least-privilege policy before production use.
+resource "aws_iam_role_policy_attachment" "github_actions_terraform_admin" {
+  role       = aws_iam_role.github_actions_terraform_plan.name
+  policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }
