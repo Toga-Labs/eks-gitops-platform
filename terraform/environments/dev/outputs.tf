@@ -49,3 +49,7 @@ output "s3_bucket_name" {
   value       = module.platform.s3_bucket_name
 }
 
+output "cluster_certificate_authority_data" {
+  description = "Base64 encoded certificate data for the EKS cluster"
+  value       = module.platform.cluster_certificate_authority_data
+}

@@ -47,7 +47,11 @@ resource "aws_iam_role" "github_actions_terraform_plan" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:Toga-Labs@230755007/eks-gitops-platform@1453905200:ref:refs/heads/main"
+
+          "token.actions.githubusercontent.com:sub" = [
+            "repo:Toga-Labs@230755007/eks-gitops-platform@1453905200:ref:refs/heads/main",
+            "repo:Toga-Labs@230755007/eks-gitops-platform@1453905200:environment:dev"
+          ]
         }
       }
     }]
@@ -92,8 +96,8 @@ resource "aws_iam_role_policy" "github_actions_app_ecr" {
   })
 }
 
-# Allow GitHub Actions Terraform Plan role to access state files
-# and state locks for dev, staging and production environments.
+# Allow GitHub Actions Terraform role to access infrastructure and platform
+# state files and state locks for dev, staging and production environments.
 resource "aws_iam_role_policy" "github_actions_terraform_state" {
   name = "github-actions-terraform-state"
   role = aws_iam_role.github_actions_terraform_plan.id
@@ -103,7 +107,7 @@ resource "aws_iam_role_policy" "github_actions_terraform_state" {
 
     Statement = [
       {
-        # Allow Terraform to list objects in the three environment folders.
+        # Allow Terraform to list objects in the state folders.
         Effect = "Allow"
         Action = [
           "s3:ListBucket"
@@ -115,6 +119,8 @@ resource "aws_iam_role_policy" "github_actions_terraform_state" {
             "s3:prefix" = [
               "dev/",
               "dev/*",
+              "platform/dev/",
+              "platform/dev/*",
               "staging/",
               "staging/*",
               "prod/",
@@ -124,7 +130,7 @@ resource "aws_iam_role_policy" "github_actions_terraform_state" {
         }
       },
       {
-        # Allow Terraform to read and write the environment state files.
+        # Allow Terraform to read and write the state files.
         # Deletion of state files is not permitted.
         Effect = "Allow"
         Action = [
@@ -133,12 +139,13 @@ resource "aws_iam_role_policy" "github_actions_terraform_state" {
         ]
         Resource = [
           "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/dev/terraform.tfstate",
+          "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/platform/dev/terraform.tfstate",
           "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/staging/terraform.tfstate",
           "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/prod/terraform.tfstate"
         ]
       },
       {
-        # Allow Terraform to create, read and release environment state locks.
+        # Allow Terraform to create, read and release state locks.
         Effect = "Allow"
         Action = [
           "s3:GetObject",
@@ -147,6 +154,7 @@ resource "aws_iam_role_policy" "github_actions_terraform_state" {
         ]
         Resource = [
           "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/dev/terraform.tfstate.tflock",
+          "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/platform/dev/terraform.tfstate.tflock",
           "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/staging/terraform.tfstate.tflock",
           "arn:aws:s3:::toga-eks-gitops-tfstate-913103947318/prod/terraform.tfstate.tflock"
         ]
@@ -171,9 +179,9 @@ resource "aws_iam_role_policy" "github_actions_terraform_state" {
   })
 }
 
-
 # Temporary AdministratorAccess for this environment.
-# should be replaced with a tested least-privilege policy before production use.
+# Deliberate learning-lab trade-off; not suitable for production.
+# Replace with a tested least-privilege policy before production use.
 resource "aws_iam_role_policy_attachment" "github_actions_terraform_admin" {
   role       = aws_iam_role.github_actions_terraform_plan.name
   policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
