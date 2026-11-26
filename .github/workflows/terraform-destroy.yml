@@ -1,0 +1,86 @@
+
+name: Terraform Destroy
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type DESTROY-DEV to confirm destruction'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform-dev
+  cancel-in-progress: false
+
+jobs:
+  destroy-argocd:
+    name: Destroy Argo CD
+    runs-on: ubuntu-latest
+    if: inputs.confirmation == 'DESTROY-DEV'
+
+    environment:
+      name: dev
+
+    defaults:
+      run:
+        working-directory: terraform/platform/dev
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.1
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::913103947318:role/eks-gitops-dev-github-actions-terraform-plan-role
+          aws-region: eu-west-2
+
+      - name: Initialize Terraform
+        run: terraform init -reconfigure
+
+      - name: Destroy Argo CD
+        run: terraform destroy -no-color -auto-approve
+
+  destroy-infrastructure:
+    name: Destroy AWS Infrastructure
+    runs-on: ubuntu-latest
+    needs: destroy-argocd
+    if: inputs.confirmation == 'DESTROY-DEV' && needs.destroy-argocd.result == 'success'
+
+    environment:
+      name: dev
+
+    defaults:
+      run:
+        working-directory: terraform/environments/dev
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.1
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::913103947318:role/eks-gitops-dev-github-actions-terraform-plan-role
+          aws-region: eu-west-2
+
+      - name: Initialize Terraform
+        run: terraform init -reconfigure
+
+      - name: Destroy AWS Infrastructure
+        run: terraform destroy -no-color -auto-approve
