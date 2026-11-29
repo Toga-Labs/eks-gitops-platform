@@ -32,3 +32,8 @@ variable "max_size" {
   description = "Maximum number of worker nodes"
   type        = number
 }
+
+variable "developer_iam_arn" {
+  description = "IAM user or role ARN granted developer access to the EKS cluster"
+  type        = string
+}

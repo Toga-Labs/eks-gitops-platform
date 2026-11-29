@@ -53,6 +53,23 @@ module "eks" {
   enable_cluster_creator_admin_permissions = true
   endpoint_public_access_cidrs             = ["0.0.0.0/0"]
 
+  # Grant the configured developer IAM identity cluster-wide Kubernetes administrator access.
+  access_entries = {
+    developer = {
+      principal_arn = var.developer_iam_arn
+
+      policy_associations = {
+        admin = {
+          policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+          access_scope = {
+            type = "cluster"
+          }
+        }
+      }
+    }
+  }
+
 
   # Install essential Kubernetes networking and identity add-ons.
   addons = {

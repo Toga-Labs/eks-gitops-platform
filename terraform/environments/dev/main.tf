@@ -4,6 +4,7 @@ module "platform" {
   environment        = var.environment
   cluster_name       = var.cluster_name
   kubernetes_version = var.kubernetes_version
+  developer_iam_arn  = var.developer_iam_arn
 
   instance_types = var.instance_types
 
