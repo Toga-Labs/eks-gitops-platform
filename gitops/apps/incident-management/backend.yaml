@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incident-backend
+  namespace: incident-management
+  labels:
+    app: incident-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: incident-backend
+  template:
+    metadata:
+      labels:
+        app: incident-backend
+    spec:
+      serviceAccountName: incident-backend
+      containers:
+        - name: backend
+          image: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:REPLACE_WITH_GIT_SHA
+          ports:
+            - name: http
+              containerPort: 5000
+              protocol: TCP
+          env:
+            - name: DB_HOST
+              value: "eks-gitops-dev-postgres.c1maiocke8q9.eu-west-2.rds.amazonaws.com"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: "incidentdb"
+            - name: DB_USER
+              value: "incident_app"
+            - name: AWS_REGION
+              value: "eu-west-2"
+            - name: S3_BUCKET
+              value: "eks-gitops-dev-attachments-913103947318"
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: incident-backend
+  namespace: incident-management
+spec:
+  selector:
+    app: incident-backend
+  ports:
+    - name: http
+      port: 5000
+      targetPort: http
+      protocol: TCP
+  type: ClusterIP
