@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-frontend:REPLACE_WITH_GIT_SHA
+          image: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-frontend:9624fab9ee06e14da2c50e96b3ca5791895dad71
           ports:
             - name: http
               containerPort: 80
