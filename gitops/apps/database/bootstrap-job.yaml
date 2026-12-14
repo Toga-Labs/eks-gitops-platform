@@ -1,0 +1,99 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postgres-bootstrap
+  namespace: database
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: database-bootstrap
+      containers:
+        - name: bootstrap
+          image: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:9624fab9ee06e14da2c50e96b3ca5791895dad71
+          command:
+            - python
+            - -c
+            - |
+              import boto3
+              import json
+              import os
+              import psycopg
+
+              region = os.environ["AWS_REGION"]
+              db_identifier = os.environ["DB_INSTANCE_IDENTIFIER"]
+
+              rds = boto3.client("rds", region_name=region)
+              instance = rds.describe_db_instances(
+                  DBInstanceIdentifier=db_identifier
+              )["DBInstances"][0]
+
+              db_host = instance["Endpoint"]["Address"]
+              secret_arn = instance["MasterUserSecret"]["SecretArn"]
+
+              secret = boto3.client(
+                  "secretsmanager",
+                  region_name=region
+              ).get_secret_value(SecretId=secret_arn)
+
+              credentials = json.loads(secret["SecretString"])
+
+              conn = psycopg.connect(
+                  host=db_host,
+                  port=5432,
+                  dbname=os.environ["DB_NAME"],
+                  user=credentials["username"],
+                  password=credentials["password"],
+                  sslmode="require",
+                  connect_timeout=10
+              )
+
+              with conn:
+                  with conn.cursor() as cur:
+                      cur.execute("""
+                          DO $$
+                          BEGIN
+                              IF NOT EXISTS (
+                                  SELECT 1
+                                  FROM pg_roles
+                                  WHERE rolname = 'incident_app'
+                              ) THEN
+                                  CREATE ROLE incident_app LOGIN;
+                              END IF;
+                          END
+                          $$;
+                      """)
+
+                      cur.execute("GRANT rds_iam TO incident_app")
+                      cur.execute(
+                          "GRANT CONNECT ON DATABASE incidentdb TO incident_app"
+                      )
+                      cur.execute(
+                          "GRANT USAGE, CREATE ON SCHEMA public TO incident_app"
+                      )
+
+                      with open("/app/schema.sql", encoding="utf-8") as schema:
+                          cur.execute(schema.read())
+
+                      cur.execute(
+                          "GRANT SELECT, INSERT, UPDATE, DELETE "
+                          "ON ALL TABLES IN SCHEMA public TO incident_app"
+                      )
+                      cur.execute(
+                          "GRANT USAGE, SELECT, UPDATE "
+                          "ON ALL SEQUENCES IN SCHEMA public TO incident_app"
+                      )
+
+              print("Database bootstrap completed successfully.")
+
+          env:
+            - name: AWS_REGION
+              value: eu-west-2
+            - name: DB_INSTANCE_IDENTIFIER
+              value: eks-gitops-dev-postgres
+            - name: DB_NAME
+              value: incidentdb
