@@ -88,6 +88,7 @@ resource "aws_s3_bucket_ownership_controls" "attachments" {
 
 resource "aws_ecr_repository" "frontend" {
   name                 = "${var.cluster_name}-frontend"
+  force_delete = true
   image_tag_mutability = "IMMUTABLE"
 
   image_scanning_configuration {
@@ -106,6 +107,7 @@ resource "aws_ecr_repository" "frontend" {
 
 resource "aws_ecr_repository" "backend" {
   name                 = "${var.cluster_name}-backend"
+  force_delete = true
   image_tag_mutability = "IMMUTABLE"
 
   image_scanning_configuration {

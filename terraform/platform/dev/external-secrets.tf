@@ -8,8 +8,8 @@ resource "helm_release" "external_secrets" {
   namespace        = "external-secrets"
   create_namespace = true
 
-  wait    = true
-  timeout = 600
+  wait    = false
+  timeout = 900
   atomic  = true
 
   values = [
