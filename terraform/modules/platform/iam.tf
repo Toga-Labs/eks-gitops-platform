@@ -133,3 +133,76 @@ resource "aws_iam_role_policy_attachment" "ebs_csi" {
   role       = aws_iam_role.ebs_csi.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
 }
+
+########################## IAM role for Loki ##########################
+
+resource "aws_iam_role" "loki" {
+  name = "${var.cluster_name}-loki-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect = "Allow"
+
+        Principal = {
+          Service = "pods.eks.amazonaws.com"
+        }
+
+        Action = [
+          "sts:AssumeRole",
+          "sts:TagSession"
+        ]
+      }
+    ]
+  })
+
+  tags = {
+    Project     = "eks-gitops-platform"
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
+}
+
+resource "aws_iam_role_policy" "loki_s3" {
+  name = "${var.cluster_name}-loki-s3-access"
+  role = aws_iam_role.loki.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect = "Allow"
+
+        Action = [
+          "s3:ListBucket",
+          "s3:GetBucketLocation"
+        ]
+
+        Resource = aws_s3_bucket.loki.arn
+      },
+      {
+        Effect = "Allow"
+
+        Action = [
+          "s3:PutObject",
+          "s3:GetObject",
+          "s3:DeleteObject"
+        ]
+
+        Resource = "${aws_s3_bucket.loki.arn}/*"
+      }
+    ]
+  })
+}
+
+########################## Associate Loki service account with its IAM role ##########################
+
+resource "aws_eks_pod_identity_association" "loki" {
+  cluster_name    = module.eks.cluster_name
+  namespace       = "monitoring"
+  service_account = "loki"
+  role_arn        = aws_iam_role.loki.arn
+}
