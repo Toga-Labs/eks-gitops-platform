@@ -89,6 +89,16 @@ module "eks" {
       })
 
     }
+
+    aws-ebs-csi-driver = {
+      pod_identity_association = [
+        {
+          role_arn        = aws_iam_role.ebs_csi.arn
+          service_account = "ebs-csi-controller-sa"
+        }
+      ]
+    }
+
   }
 
   # One worker node to keep development costs down.
@@ -108,4 +118,5 @@ module "eks" {
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
+  
 }
