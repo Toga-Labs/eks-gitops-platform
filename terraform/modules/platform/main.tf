@@ -118,5 +118,5 @@ module "eks" {
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
-  
+
 }
