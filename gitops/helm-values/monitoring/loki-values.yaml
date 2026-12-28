@@ -62,7 +62,7 @@ resultsCache:
   enabled: false
 
 lokiCanary:
-  enabled: false
+  enabled: true
 
 backend:
   replicas: 0
