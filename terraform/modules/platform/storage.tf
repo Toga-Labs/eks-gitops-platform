@@ -124,7 +124,8 @@ resource "aws_ecr_repository" "backend" {
 ########################## S3 bucket for Loki logs ##########################
 
 resource "aws_s3_bucket" "loki" {
-  bucket = "${var.cluster_name}-loki-logs-${data.aws_caller_identity.current.account_id}"
+  bucket        = "${var.cluster_name}-loki-logs-${data.aws_caller_identity.current.account_id}"
+  force_destroy = true
 
   tags = {
     Name        = "${var.cluster_name}-loki-logs"
