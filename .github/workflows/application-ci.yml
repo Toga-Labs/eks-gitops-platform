@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -98,3 +98,21 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           docker push 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-frontend:${{ github.sha }}
+
+      - name: Update Kubernetes image tags
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          sed -i "s|eks-gitops-dev-backend:.*|eks-gitops-dev-backend:${GITHUB_SHA}|" gitops/apps/incident-management/backend.yaml
+          sed -i "s|eks-gitops-dev-frontend:.*|eks-gitops-dev-frontend:${GITHUB_SHA}|" gitops/apps/incident-management/frontend.yaml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add gitops/apps/incident-management/backend.yaml gitops/apps/incident-management/frontend.yaml
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update application image tags"
+            git push
+          else
+            echo "Image tags are already up to date."
+          fi
