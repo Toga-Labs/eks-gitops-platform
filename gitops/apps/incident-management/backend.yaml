@@ -18,7 +18,7 @@ spec:
       serviceAccountName: incident-backend
       containers:
         - name: backend
-          image: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:2ab481e8aeb0c96e2f6d691d7eab6fe45547f349
+          image: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:9d1e9febc6b08052ba6e9ac158a516dbd2e7df0a
           ports:
             - name: http
               containerPort: 5000
