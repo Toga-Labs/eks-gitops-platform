@@ -15,7 +15,7 @@ spec:
       serviceAccountName: database-bootstrap
       containers:
         - name: bootstrap
-          image: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:2ab481e8aeb0c96e2f6d691d7eab6fe45547f349
+          image: 913103947318.dkr.ecr.eu-west-2.amazonaws.com/eks-gitops-dev-backend:1fb7d66a451a112e6b73dd731f5ce3dc68961c00
           command:
             - python
             - -c
