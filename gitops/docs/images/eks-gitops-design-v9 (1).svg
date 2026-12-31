@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2700 1650" width="2700" height="1650" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8B5CF6"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4DA3FF"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF9900"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3B82F6"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F0617A"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F2A33C"/></marker><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34C38F"/></marker><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8EA3C4"/></marker></defs><rect width="2700" height="1650" fill="#0A1530"/><text x="1350.0" y="62.1" font-size="36.0" fill="#EAF1FF" text-anchor="middle" font-weight="700">Kubernetes GitOps &amp; Observability Platform</text>
+<text x="1350.0" y="99.9" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">eks-gitops-platform on Amazon EKS, eu-west-2</text>
+<rect x="30.0" y="135.0" width="330.0" height="499.50000000000006" rx="10" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-width="1.5"/>
+<path d="M30.0 177.0V145.0q0 -10 10 -10H350.0q10 0 10 10V177.0z" fill="#8B5CF6" fill-opacity=".9"/>
+<text x="48.0" y="164.70000000000002" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Source control</text>
+<rect x="67.5" y="189.0" width="255.0" height="59.400000000000006" rx="6" fill="#132442" stroke="#8B5CF6" stroke-width="2"/>
+<rect x="67.5" y="189.0" width="255.0" height="59.400000000000006" rx="6" fill="#8B5CF6" fill-opacity=".22"/>
+<path transform="translate(76.5 204.7) scale(1.15)" d="M12 4a4 4 0 110 8 4 4 0 010-8zM4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="211.5" y="226.8" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Developer</text>
+<rect x="67.5" y="290.25" width="255.0" height="67.5" rx="6" fill="#132442" stroke="#8B5CF6" stroke-width="2"/>
+<rect x="67.5" y="290.25" width="255.0" height="67.5" rx="6" fill="#8B5CF6" fill-opacity=".22"/>
+<path transform="translate(76.5 310.0) scale(1.15)" d="M7 4v16M7 14c8 0 10-3 10-8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="211.5" y="332.1" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">GitHub repository</text>
+<rect x="67.5" y="391.5" width="255.0" height="59.400000000000006" rx="6" fill="#132442" stroke="#8B5CF6" stroke-width="2"/>
+<rect x="67.5" y="391.5" width="255.0" height="59.400000000000006" rx="6" fill="#8B5CF6" fill-opacity=".22"/>
+<path transform="translate(76.5 407.2) scale(1.15)" d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="211.5" y="429.3" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Application code</text>
+<rect x="67.5" y="465.75000000000006" width="255.0" height="59.400000000000006" rx="6" fill="#132442" stroke="#8B5CF6" stroke-width="2"/>
+<rect x="67.5" y="465.75000000000006" width="255.0" height="59.400000000000006" rx="6" fill="#8B5CF6" fill-opacity=".22"/>
+<path transform="translate(76.5 481.45000000000005) scale(1.15)" d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="211.5" y="503.55" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Terraform code</text>
+<rect x="67.5" y="540.0" width="255.0" height="67.5" rx="6" fill="#132442" stroke="#8B5CF6" stroke-width="2"/>
+<rect x="67.5" y="540.0" width="255.0" height="67.5" rx="6" fill="#8B5CF6" fill-opacity=".22"/>
+<path transform="translate(76.5 559.75) scale(1.15)" d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="211.5" y="581.85" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Kubernetes YAML</text>
+<path d="M195.0 248.4 L195.0 290.25" fill="none" stroke="#8B5CF6" stroke-width="2" marker-end="url(#m0)"/>
+<rect x="427.5" y="135.0" width="375.0" height="384.75" rx="10" fill="#4DA3FF" fill-opacity=".14" stroke="#4DA3FF" stroke-width="1.5"/>
+<path d="M427.5 177.0V145.0q0 -10 10 -10H792.5q10 0 10 10V177.0z" fill="#4DA3FF" fill-opacity=".9"/>
+<text x="445.5" y="164.70000000000002" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Infrastructure pipeline</text>
+<rect x="427.5" y="560.25" width="375.0" height="411.75" rx="10" fill="#4DA3FF" fill-opacity=".14" stroke="#4DA3FF" stroke-width="1.5"/>
+<path d="M427.5 602.25V570.25q0 -10 10 -10H792.5q10 0 10 10V602.25z" fill="#4DA3FF" fill-opacity=".9"/>
+<text x="445.5" y="589.95" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Application pipeline</text>
+<rect x="457.5" y="202.5" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="202.5" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 212.8) scale(1.15)" d="M7 4v16M7 14c8 0 10-3 10-8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="234.9" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Commit or PR</text>
+<rect x="457.5" y="270.0" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="270.0" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 280.3) scale(1.15)" d="M4 13l5 5L20 6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="302.40000000000003" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Validate &amp; plan</text>
+<rect x="457.5" y="337.5" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="337.5" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 347.8) scale(1.15)" d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="369.90000000000003" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Terraform apply</text>
+<rect x="457.5" y="418.5" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="418.5" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 428.8) scale(1.15)" d="M5 12a7 7 0 0112-5l2 2M19 4v5h-5M19 12a7 7 0 01-12 5l-2-2M5 20v-5h5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="450.90000000000003" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Bootstrap Argo CD</text>
+<rect x="457.5" y="607.5" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="607.5" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 617.8) scale(1.15)" d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="639.9000000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Code push</text>
+<rect x="457.5" y="675.0" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="675.0" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 685.3) scale(1.15)" d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="707.4000000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Docker build</text>
+<rect x="457.5" y="742.5" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="742.5" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 752.8) scale(1.15)" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="774.9000000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Trivy scan</text>
+<rect x="457.5" y="810.0" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="810.0" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 820.3) scale(1.15)" d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="842.4000000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Push images to ECR</text>
+<rect x="457.5" y="891.0000000000001" width="315.0" height="48.6" rx="6" fill="#132442" stroke="#4DA3FF" stroke-width="2"/>
+<rect x="457.5" y="891.0000000000001" width="315.0" height="48.6" rx="6" fill="#4DA3FF" fill-opacity=".22"/>
+<path transform="translate(466.5 901.3000000000001) scale(1.15)" d="M7 4v16M7 14c8 0 10-3 10-8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.5" y="923.4000000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Update image tags</text>
+<path d="M615.0 251.10000000000002 L615.0 270.0" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M615.0 318.6 L615.0 337.5" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M615.0 386.1 L615.0 418.5" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M615.0 656.1 L615.0 675.0" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M615.0 723.6 L615.0 742.5" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M615.0 791.1 L615.0 810.0" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<path d="M615.0 858.6 L615.0 891.0000000000001" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<rect x="870.0" y="135.0" width="1800.0" height="1228.5" rx="10" fill="#FF9900" fill-opacity=".14" stroke="#FF9900" stroke-width="1.5"/>
+<path d="M870.0 177.0V145.0q0 -10 10 -10H2660.0q10 0 10 10V177.0z" fill="#FF9900" fill-opacity=".9"/>
+<text x="888.0" y="164.70000000000002" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">AWS Cloud (eu-west-2)</text>
+<rect x="900.0" y="189.0" width="300.0" height="81.0" rx="6" fill="#132442" stroke="#F0617A" stroke-width="2"/>
+<rect x="900.0" y="189.0" width="300.0" height="81.0" rx="6" fill="#F0617A" fill-opacity=".22"/>
+<path transform="translate(909.0 215.5) scale(1.15)" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1066.5" y="224.10000000000002" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">IAM roles</text>
+<text x="1066.5" y="249.75000000000003" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">GitHub OIDC with STS</text>
+<rect x="900.0" y="472.50000000000006" width="300.0" height="222.75000000000003" rx="10" fill="#FF9900" fill-opacity=".14" stroke="#FF9900" stroke-width="1.5"/>
+<path d="M900.0 514.5V482.50000000000006q0 -10 10 -10H1190.0q10 0 10 10V514.5z" fill="#FF9900" fill-opacity=".9"/>
+<text x="918.0" y="502.20000000000005" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Amazon ECR</text>
+<rect x="930.0" y="519.75" width="240.0" height="60.75000000000001" rx="6" fill="#132442" stroke="#FF9900" stroke-width="2"/>
+<rect x="930.0" y="519.75" width="240.0" height="60.75000000000001" rx="6" fill="#FF9900" fill-opacity=".22"/>
+<path transform="translate(939.0 536.125) scale(1.15)" d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1066.5" y="558.225" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Backend images</text>
+<rect x="930.0" y="614.25" width="240.0" height="60.75000000000001" rx="6" fill="#132442" stroke="#FF9900" stroke-width="2"/>
+<rect x="930.0" y="614.25" width="240.0" height="60.75000000000001" rx="6" fill="#FF9900" fill-opacity=".22"/>
+<path transform="translate(939.0 630.625) scale(1.15)" d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1066.5" y="652.725" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Frontend images</text>
+<rect x="900.0" y="735.75" width="300.0" height="74.25" rx="6" fill="#132442" stroke="#F0617A" stroke-width="2"/>
+<rect x="900.0" y="735.75" width="300.0" height="74.25" rx="6" fill="#F0617A" fill-opacity=".22"/>
+<path transform="translate(909.0 758.875) scale(1.15)" d="M6 11h12v10H6zM8 11V8a4 4 0 018 0v3" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1066.5" y="767.475" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Secrets Manager</text>
+<text x="1066.5" y="793.125" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">DB and Grafana secrets</text>
+<rect x="900.0" y="830.25" width="300.0" height="216.0" rx="10" fill="#34C38F" fill-opacity=".14" stroke="#34C38F" stroke-width="1.5"/>
+<path d="M900.0 872.25V840.25q0 -10 10 -10H1190.0q10 0 10 10V872.25z" fill="#34C38F" fill-opacity=".9"/>
+<text x="918.0" y="859.95" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Amazon S3</text>
+<rect x="930.0" y="873.45" width="240.0" height="67.5" rx="6" fill="#132442" stroke="#34C38F" stroke-width="2"/>
+<rect x="930.0" y="873.45" width="240.0" height="67.5" rx="6" fill="#34C38F" fill-opacity=".22"/>
+<path transform="translate(939.0 893.2) scale(1.15)" d="M5 6h14l-2 15H7zM5 6c0-4 14-4 14 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1066.5" y="901.8000000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">State bucket</text>
+<text x="1066.5" y="927.45" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">native state locking</text>
+<rect x="930.0" y="961.2" width="240.0" height="67.5" rx="6" fill="#132442" stroke="#34C38F" stroke-width="2"/>
+<rect x="930.0" y="961.2" width="240.0" height="67.5" rx="6" fill="#34C38F" fill-opacity=".22"/>
+<path transform="translate(939.0 980.95) scale(1.15)" d="M5 6h14l-2 15H7zM5 6c0-4 14-4 14 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1066.5" y="989.5500000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Loki bucket</text>
+<text x="1066.5" y="1015.2" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">log storage</text>
+<rect x="900.0" y="1235.25" width="300.0" height="74.25" rx="6" fill="#132442" stroke="#34C38F" stroke-width="2"/>
+<rect x="900.0" y="1235.25" width="300.0" height="74.25" rx="6" fill="#34C38F" fill-opacity=".22"/>
+<path transform="translate(909.0 1258.375) scale(1.15)" d="M4 5h16v14H4zM4 14h16M16 17h1" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1066.5" y="1266.9750000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Amazon EBS</text>
+<text x="1066.5" y="1292.625" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">persistent volumes</text>
+<rect x="1290.0" y="168.75" width="1350.0" height="1167.75" rx="10" fill="#34C38F" fill-opacity=".14" stroke="#34C38F" stroke-width="1.5"/>
+<path d="M1290.0 210.75V178.75q0 -10 10 -10H2630.0q10 0 10 10V210.75z" fill="#34C38F" fill-opacity=".9"/>
+<text x="1308.0" y="198.45000000000002" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Amazon VPC, two Availability Zones</text>
+<rect x="1312.5" y="216.0" width="1305.0" height="94.5" rx="10" fill="#34C38F" fill-opacity=".14" stroke="#34C38F" stroke-width="1.5"/>
+<path d="M1312.5 258.0V226.0q0 -10 10 -10H2607.5q10 0 10 10V258.0z" fill="#34C38F" fill-opacity=".9"/>
+<text x="1330.5" y="245.70000000000002" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Public subnets</text>
+<rect x="1605.0" y="232.20000000000002" width="300.0" height="62.1" rx="6" fill="#132442" stroke="#34C38F" stroke-width="2"/>
+<rect x="1605.0" y="232.20000000000002" width="300.0" height="62.1" rx="6" fill="#34C38F" fill-opacity=".22"/>
+<path transform="translate(1614.0 249.25) scale(1.15)" d="M4 12h16M14 6l6 6-6 6M4 5v14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1771.5" y="257.85" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">NAT Gateway</text>
+<text x="1771.5" y="283.5" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">single, dev setup</text>
+<rect x="1312.5" y="324.0" width="1305.0" height="992.2500000000001" rx="10" fill="#3B82F6" fill-opacity=".14" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M1312.5 366.0V334.0q0 -10 10 -10H2607.5q10 0 10 10V366.0z" fill="#3B82F6" fill-opacity=".9"/>
+<text x="1330.5" y="353.70000000000005" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Private subnets</text>
+<rect x="1327.5" y="361.8" width="1035.0" height="859.95" rx="10" fill="#FF9900" fill-opacity=".10" stroke="#FF9900" stroke-width="5"/>
+<rect x="1770.0" y="337.5" width="345.0" height="59.400000000000006" rx="8" fill="#FF9900"/>
+<text x="1942.5" y="379.35" font-size="33.6" fill="#0A1530" text-anchor="middle" font-weight="700">Amazon EKS</text>
+<rect x="1350.0" y="405.0" width="270.0" height="64.80000000000001" rx="6" fill="#132442" stroke="#FF9900" stroke-width="2"/>
+<rect x="1350.0" y="405.0" width="270.0" height="64.80000000000001" rx="6" fill="#FF9900" fill-opacity=".22"/>
+<path transform="translate(1359.0 423.4) scale(1.15)" d="M5 12a7 7 0 0112-5l2 2M19 4v5h-5M19 12a7 7 0 01-12 5l-2-2M5 20v-5h5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1501.5" y="432.0" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Argo CD</text>
+<text x="1501.5" y="457.65000000000003" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">reconciles the cluster</text>
+<rect x="1350.0" y="499.50000000000006" width="960.0" height="121.50000000000001" rx="10" fill="#F0617A" fill-opacity=".14" stroke="#F0617A" stroke-width="1.5"/>
+<path d="M1350.0 541.5V509.50000000000006q0 -10 10 -10H2300.0q10 0 10 10V541.5z" fill="#F0617A" fill-opacity=".9"/>
+<text x="1368.0" y="529.2" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">External Secrets</text>
+<rect x="1368.0" y="542.7" width="229.5" height="62.1" rx="6" fill="#132442" stroke="#F0617A" stroke-width="2"/>
+<rect x="1368.0" y="542.7" width="229.5" height="62.1" rx="6" fill="#F0617A" fill-opacity=".22"/>
+<path transform="translate(1377.0 559.75) scale(1.15)" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1499.25" y="581.85" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Pod Identity</text>
+<rect x="1665.0" y="542.7" width="270.0" height="62.1" rx="6" fill="#132442" stroke="#F0617A" stroke-width="2"/>
+<rect x="1665.0" y="542.7" width="270.0" height="62.1" rx="6" fill="#F0617A" fill-opacity=".22"/>
+<path transform="translate(1674.0 559.75) scale(1.15)" d="M5 12a7 7 0 0112-5l2 2M19 4v5h-5M19 12a7 7 0 01-12 5l-2-2M5 20v-5h5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1816.5" y="568.35" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">External Secrets</text>
+<text x="1816.5" y="594.0" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">Operator</text>
+<rect x="2040.0" y="542.7" width="258.0" height="62.1" rx="6" fill="#132442" stroke="#F0617A" stroke-width="2"/>
+<rect x="2040.0" y="542.7" width="258.0" height="62.1" rx="6" fill="#F0617A" fill-opacity=".22"/>
+<path transform="translate(2049.0 559.75) scale(1.15)" d="M6 11h12v10H6zM8 11V8a4 4 0 018 0v3" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2185.5" y="581.85" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Kubernetes Secret</text>
+<rect x="1350.0" y="675.0" width="960.0" height="148.5" rx="10" fill="#3B82F6" fill-opacity=".14" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M1350.0 717.0V685.0q0 -10 10 -10H2300.0q10 0 10 10V717.0z" fill="#3B82F6" fill-opacity=".9"/>
+<text x="1368.0" y="704.7" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Namespace: incident-management</text>
+<rect x="1372.5" y="729.0" width="195.0" height="67.5" rx="6" fill="#132442" stroke="#3B82F6" stroke-width="2"/>
+<rect x="1372.5" y="729.0" width="195.0" height="67.5" rx="6" fill="#3B82F6" fill-opacity=".22"/>
+<path transform="translate(1381.5 748.75) scale(1.15)" d="M4 12h16M14 6l6 6-6 6M4 5v14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1486.5" y="757.35" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Frontend</text>
+<text x="1486.5" y="783.0" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">Service</text>
+<rect x="1612.5" y="729.0" width="195.0" height="67.5" rx="6" fill="#132442" stroke="#3B82F6" stroke-width="2"/>
+<rect x="1612.5" y="729.0" width="195.0" height="67.5" rx="6" fill="#3B82F6" fill-opacity=".22"/>
+<path transform="translate(1621.5 748.75) scale(1.15)" d="M4 12h16M14 6l6 6-6 6M4 5v14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1726.5" y="757.35" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Frontend</text>
+<text x="1726.5" y="783.0" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">Pods</text>
+<rect x="1852.5" y="729.0" width="195.0" height="67.5" rx="6" fill="#132442" stroke="#3B82F6" stroke-width="2"/>
+<rect x="1852.5" y="729.0" width="195.0" height="67.5" rx="6" fill="#3B82F6" fill-opacity=".22"/>
+<path transform="translate(1861.5 748.75) scale(1.15)" d="M4 12h16M14 6l6 6-6 6M4 5v14" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1966.5" y="757.35" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Backend</text>
+<text x="1966.5" y="783.0" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">Service</text>
+<rect x="2092.5" y="729.0" width="195.0" height="67.5" rx="6" fill="#132442" stroke="#3B82F6" stroke-width="2"/>
+<rect x="2092.5" y="729.0" width="195.0" height="67.5" rx="6" fill="#3B82F6" fill-opacity=".22"/>
+<path transform="translate(2101.5 748.75) scale(1.15)" d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2206.5" y="757.35" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Backend Pods</text>
+<text x="2206.5" y="783.0" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">Python Flask</text>
+<path d="M1567.5 762.75 L1612.5 762.75" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#m3)"/>
+<path d="M1807.5 762.75 L1852.5 762.75" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#m3)"/>
+<path d="M2047.5 762.75 L2092.5 762.75" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#m3)"/>
+<rect x="1350.0" y="850.5" width="960.0" height="108.0" rx="10" fill="#3B82F6" fill-opacity=".14" stroke="#3B82F6" stroke-width="1.5"/>
+<path d="M1350.0 892.5V860.5q0 -10 10 -10H2300.0q10 0 10 10V892.5z" fill="#3B82F6" fill-opacity=".9"/>
+<text x="1368.0" y="880.2" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Namespace: database</text>
+<rect x="2047.5" y="877.5000000000001" width="240.0" height="62.1" rx="6" fill="#132442" stroke="#3B82F6" stroke-width="2"/>
+<rect x="2047.5" y="877.5000000000001" width="240.0" height="62.1" rx="6" fill="#3B82F6" fill-opacity=".22"/>
+<path transform="translate(2056.5 894.5500000000001) scale(1.15)" d="M4 13l5 5L20 6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2184.0" y="916.6500000000001" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Bootstrap Job</text>
+<rect x="1350.0" y="985.5000000000001" width="960.0" height="222.75000000000003" rx="10" fill="#F2A33C" fill-opacity=".14" stroke="#F2A33C" stroke-width="1.5"/>
+<path d="M1350.0 1027.5V995.5000000000001q0 -10 10 -10H2300.0q10 0 10 10V1027.5z" fill="#F2A33C" fill-opacity=".9"/>
+<text x="1368.0" y="1015.2" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Namespace: monitoring</text>
+<rect x="1372.5" y="1032.75" width="240.0" height="62.1" rx="6" fill="#132442" stroke="#F2A33C" stroke-width="2"/>
+<rect x="1372.5" y="1032.75" width="240.0" height="62.1" rx="6" fill="#F2A33C" fill-opacity=".22"/>
+<path transform="translate(1381.5 1049.8) scale(1.15)" d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1509.0" y="1058.4" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Node Exporter</text>
+<text x="1509.0" y="1084.0500000000002" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">+ kube-state-metrics</text>
+<rect x="1777.5" y="1032.75" width="195.0" height="62.1" rx="6" fill="#132442" stroke="#F2A33C" stroke-width="2"/>
+<rect x="1777.5" y="1032.75" width="195.0" height="62.1" rx="6" fill="#F2A33C" fill-opacity=".22"/>
+<path transform="translate(1786.5 1049.8) scale(1.15)" d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1891.5" y="1071.9" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Prometheus</text>
+<rect x="2107.5" y="1032.75" width="180.0" height="62.1" rx="6" fill="#132442" stroke="#F2A33C" stroke-width="2"/>
+<rect x="2107.5" y="1032.75" width="180.0" height="62.1" rx="6" fill="#F2A33C" fill-opacity=".22"/>
+<path transform="translate(2116.5 1049.8) scale(1.15)" d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2214.0" y="1071.9" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Grafana</text>
+<rect x="1372.5" y="1127.25" width="150.0" height="62.1" rx="6" fill="#132442" stroke="#F2A33C" stroke-width="2"/>
+<rect x="1372.5" y="1127.25" width="150.0" height="62.1" rx="6" fill="#F2A33C" fill-opacity=".22"/>
+<path transform="translate(1381.5 1144.3) scale(1.15)" d="M5 6h14M5 10h10M5 14h14M5 18h8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1464.0" y="1166.4" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Pod logs</text>
+<rect x="1590.0" y="1127.25" width="202.5" height="62.1" rx="6" fill="#132442" stroke="#F2A33C" stroke-width="2"/>
+<rect x="1590.0" y="1127.25" width="202.5" height="62.1" rx="6" fill="#F2A33C" fill-opacity=".22"/>
+<path transform="translate(1599.0 1144.3) scale(1.15)" d="M5 6h14M5 10h10M5 14h14M5 18h8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1707.75" y="1152.9" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Grafana Alloy</text>
+<text x="1707.75" y="1178.5500000000002" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">DaemonSet</text>
+<rect x="1852.5" y="1127.25" width="150.0" height="62.1" rx="6" fill="#132442" stroke="#F2A33C" stroke-width="2"/>
+<rect x="1852.5" y="1127.25" width="150.0" height="62.1" rx="6" fill="#F2A33C" fill-opacity=".22"/>
+<path transform="translate(1861.5 1144.3) scale(1.15)" d="M5 6h14M5 10h10M5 14h14M5 18h8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1944.0" y="1166.4" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Loki</text>
+<rect x="2415.0" y="702.0" width="202.5" height="121.50000000000001" rx="6" fill="#132442" stroke="#3B82F6" stroke-width="2"/>
+<rect x="2415.0" y="702.0" width="202.5" height="121.50000000000001" rx="6" fill="#3B82F6" fill-opacity=".22"/>
+<path transform="translate(2424.0 748.75) scale(1.15)" d="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="2532.75" y="757.35" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="middle" font-weight="700">Amazon RDS</text>
+<text x="2532.75" y="783.0" font-size="18.0" fill="#8EA3C4" text-anchor="middle" font-weight="400">PostgreSQL</text>
+<path d="M322.5 495.45000000000005 L393.0 495.45000000000005 L393.0 226.8 L457.5 226.8" fill="none" stroke="#8B5CF6" stroke-width="2" marker-end="url(#m0)"/>
+<path d="M322.5 421.20000000000005 L408.0 421.20000000000005 L408.0 631.8000000000001 L457.5 631.8000000000001" fill="none" stroke="#8B5CF6" stroke-width="2" marker-end="url(#m0)"/>
+<path d="M772.5 226.8 L900.0 226.8" fill="none" stroke="#F0617A" stroke-width="2" marker-end="url(#m4)" stroke-dasharray='6 5'/>
+<text x="837.0" y="216.0" font-size="19.2" fill="#F0617A" text-anchor="middle" font-weight="700">OIDC</text>
+<path d="M772.5 631.8000000000001 L847.5 631.8000000000001 L847.5 249.75000000000003 L900.0 249.75000000000003" fill="none" stroke="#F0617A" stroke-width="2" marker-end="url(#m4)" stroke-dasharray='6 5'/>
+<path d="M772.5 361.8 L885.0 361.8 L885.0 317.25 L1290.0 317.25" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<text x="1087.5" y="306.45000000000005" font-size="19.2" fill="#4DA3FF" text-anchor="middle" font-weight="700">provisions AWS infrastructure</text>
+<path d="M772.5 442.8 L1350.0 442.8" fill="none" stroke="#4DA3FF" stroke-width="2" marker-end="url(#m1)"/>
+<text x="1080.0" y="432.0" font-size="19.2" fill="#4DA3FF" text-anchor="middle" font-weight="700">bootstraps</text>
+<path d="M772.5 823.5 L835.5 823.5 L835.5 550.8000000000001 L930.0 550.8000000000001" fill="none" stroke="#FF9900" stroke-width="2" marker-end="url(#m2)"/>
+<path d="M835.5 645.3000000000001 L930.0 645.3000000000001" fill="none" stroke="#FF9900" stroke-width="2" marker-end="url(#m2)"/>
+<path d="M772.5 395.55 L822.0 395.55 L822.0 907.2 L930.0 907.2" fill="none" stroke="#34C38F" stroke-width="2" marker-end="url(#m6)" stroke-dasharray='6 5'/>
+<text x="816.0" y="864.0" font-size="19.2" fill="#34C38F" text-anchor="end" font-weight="700">state</text>
+<path d="M457.5 915.3000000000001 L195.0 915.3000000000001 L195.0 607.5" fill="none" stroke="#8B5CF6" stroke-width="2" marker-end="url(#m0)"/>
+<text x="325.5" y="904.5000000000001" font-size="19.2" fill="#8B5CF6" text-anchor="middle" font-weight="700">commits new tags</text>
+<path d="M322.5 573.75 L375.0 573.75 L375.0 1107.0 L1260.0 1107.0 L1260.0 421.20000000000005 L1350.0 421.20000000000005" fill="none" stroke="#8B5CF6" stroke-width="2" marker-end="url(#m0)"/>
+<text x="1020.0" y="1096.2" font-size="19.2" fill="#8B5CF6" text-anchor="middle" font-weight="700">Argo CD pulls manifests from Git</text>
+<path d="M1170.0 550.8000000000001 L1237.5 550.8000000000001 L1237.5 708.75 L1350.0 708.75" fill="none" stroke="#FF9900" stroke-width="2" marker-end="url(#m2)"/>
+<path d="M1170.0 645.3000000000001 L1237.5 645.3000000000001 L1237.5 708.75 L1350.0 708.75" fill="none" stroke="#FF9900" stroke-width="2" marker-end="url(#m2)"/>
+<text x="1222.5" y="729.0" font-size="19.2" fill="#FF9900" text-anchor="end" font-weight="700">image pull (kubelet)</text>
+<path d="M1200.0 772.2 L1305.0 772.2 L1305.0 648.0 L1830.0 648.0 L1830.0 604.8000000000001" fill="none" stroke="#F0617A" stroke-width="2" marker-end="url(#m4)"/>
+<text x="1650.0" y="641.25" font-size="19.2" fill="#F0617A" text-anchor="middle" font-weight="700">secret value</text>
+<path d="M1597.5 573.75 L1665.0 573.75" fill="none" stroke="#F0617A" stroke-width="2" marker-end="url(#m4)"/>
+<text x="1630.5" y="564.3000000000001" font-size="19.2" fill="#F0617A" text-anchor="middle" font-weight="700">role</text>
+<path d="M1935.0 573.75 L2040.0 573.75" fill="none" stroke="#F0617A" stroke-width="2" marker-end="url(#m4)"/>
+<text x="1987.5" y="564.3000000000001" font-size="19.2" fill="#F0617A" text-anchor="middle" font-weight="700">creates</text>
+<path d="M2190.0 604.8000000000001 L2190.0 729.0" fill="none" stroke="#F0617A" stroke-width="2" marker-end="url(#m4)"/>
+<text x="2211.0" y="668.25" font-size="19.2" fill="#F0617A" text-anchor="start" font-weight="700">env</text>
+<path d="M2287.5 762.75 L2415.0 762.75" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#m3)"/>
+<text x="2388.0" y="753.3000000000001" font-size="19.2" fill="#3B82F6" text-anchor="middle" font-weight="700">SQL</text>
+<path d="M2287.5 908.5500000000001 L2515.5 908.5500000000001 L2515.5 823.5" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#m3)"/>
+<text x="2442.0" y="897.7500000000001" font-size="19.2" fill="#3B82F6" text-anchor="middle" font-weight="700">initialises</text>
+<path d="M2310.0 384.75 L2370.0 384.75 L2370.0 263.25 L1905.0 263.25" fill="none" stroke="#34C38F" stroke-width="2" marker-end="url(#m6)"/>
+<text x="2137.5" y="290.25" font-size="19.2" fill="#34C38F" text-anchor="middle" font-weight="700">outbound from nodes</text>
+<path d="M1612.5 1063.8000000000002 L1777.5 1063.8000000000002" fill="none" stroke="#F2A33C" stroke-width="2" marker-end="url(#m5)"/>
+<text x="1695.0" y="1053.0" font-size="19.2" fill="#F2A33C" text-anchor="middle" font-weight="700">scraped</text>
+<path d="M1972.5 1063.8000000000002 L2107.5 1063.8000000000002" fill="none" stroke="#F2A33C" stroke-width="2" marker-end="url(#m5)"/>
+<text x="2040.0" y="1053.0" font-size="19.2" fill="#F2A33C" text-anchor="middle" font-weight="700">queried</text>
+<path d="M1522.5 1158.3000000000002 L1590.0 1158.3000000000002" fill="none" stroke="#F2A33C" stroke-width="2" marker-end="url(#m5)"/>
+<path d="M1792.5 1158.3000000000002 L1852.5 1158.3000000000002" fill="none" stroke="#F2A33C" stroke-width="2" marker-end="url(#m5)"/>
+<path d="M2002.5 1158.3000000000002 L2197.5 1158.3000000000002 L2197.5 1094.8500000000001" fill="none" stroke="#F2A33C" stroke-width="2" marker-end="url(#m5)"/>
+<path d="M1905.0 1189.3500000000001 L1905.0 1239.3000000000002 L1222.5 1239.3000000000002 L1222.5 994.95 L1170.0 994.95" fill="none" stroke="#34C38F" stroke-width="2" marker-end="url(#m6)"/>
+<text x="1357.5" y="1264.95" font-size="19.2" fill="#34C38F" text-anchor="start" font-weight="700">log chunks</text>
+<rect x="870.0" y="1397.25" width="1800.0" height="108.0" rx="10" fill="#4DA3FF" fill-opacity=".14" stroke="#4DA3FF" stroke-width="1.5"/>
+<path d="M870.0 1439.25V1407.25q0 -10 10 -10H2660.0q10 0 10 10V1439.25z" fill="#4DA3FF" fill-opacity=".9"/>
+<text x="888.0" y="1426.95" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Implemented admin access</text>
+<text x="900.0" y="1474.2" font-size="22.8" fill="#EAF1FF" text-anchor="start" font-weight="400">Administrator → kubectl port-forward → app, Argo CD and Grafana (private)</text>
+<rect x="870.0" y="1532.25" width="1800.0" height="101.25" rx="10" fill="#8EA3C4" fill-opacity=".14" stroke="#8EA3C4" stroke-width="1.5" stroke-dasharray='7 5'/>
+<text x="888.0" y="1561.95" font-size="22.8" fill="#8EA3C4" text-anchor="start" font-weight="700">Proposed enhancement, not deployed</text>
+<text x="900.0" y="1609.2" font-size="22.8" fill="#8EA3C4" text-anchor="start" font-weight="400">End users → Route 53 → Load Balancer → Ingress → Frontend Service</text>
+<rect x="30.0" y="1397.25" width="772.5" height="189.0" rx="10" fill="#8EA3C4" fill-opacity=".14" stroke="#8EA3C4" stroke-width="1.5"/>
+<path d="M30.0 1439.25V1407.25q0 -10 10 -10H792.5q10 0 10 10V1439.25z" fill="#8EA3C4" fill-opacity=".9"/>
+<text x="48.0" y="1426.95" font-size="22.8" fill="#FFFFFF" text-anchor="start" font-weight="700">Infrastructure lifecycle</text>
+<text x="60.0" y="1467.45" font-size="21.599999999999998" fill="#EAF1FF" text-anchor="start" font-weight="400">GitHub Actions runs Terraform destroy</text>
+<text x="60.0" y="1507.95" font-size="21.599999999999998" fill="#8EA3C4" text-anchor="start" font-weight="400">Remote state and bootstrap are kept</text>
+<path d="M1200.0 1282.5 L2055.0 1282.5 L2055.0 1113.75 L1875.0 1113.75 L1875.0 1094.8500000000001" fill="none" stroke="#34C38F" stroke-width="2" marker-end="url(#m6)"/>
+<text x="1770.0" y="1273.0500000000002" font-size="19.2" fill="#34C38F" text-anchor="middle" font-weight="700">persistent volumes</text>
+<path d="M1965.0 1282.5 L1965.0 1189.3500000000001" fill="none" stroke="#34C38F" stroke-width="2" marker-end="url(#m6)"/>
+<path d="M2298.0 573.75 L2325.0 573.75 L2325.0 1063.8000000000002 L2287.5 1063.8000000000002" fill="none" stroke="#F0617A" stroke-width="2" marker-end="url(#m4)"/>
+<text x="2316.0" y="1193.4" font-size="19.2" fill="#F0617A" text-anchor="end" font-weight="700">Grafana secret</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2Mjk0ZDUxNy1lYzczLTQ3ZmEtYmUzMy00MzhlOGJkNzZhZGEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJzhRFiO0tgDR5j6sdsr3kgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1OTRlZTY2ZC1mNDEyLTRmNmYtOWM0Ny1lZjIyNWNhMjUzMWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNos0DWxD1gYJ5uf85bit6FJwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQlh4GCOEpwmO+99pf2QwD22Ji+CMxYKOJc8VJacbq9GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCcFDTYjOuGfV1IYmSg4pe4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDsY7ZPyegqfD7jnWhAOi1UFMtcbFxTtp4pufl1jUd/SZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZlJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjYyOTRkNTE3LWVjNzMtNDdmYS1iZTMzLTQzOGU4YmQ3NmFkYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdlN2VkOTg4LTI2MWMtNGEwNS1hYzc3LTI0NjE1N2VmZGQ4ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBCWHgYI4SnCY7732l/ZDAPbYmL4IzFgo4lzxUlpxur0aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggRhfEXp6qjvReMdxoCGqGMuacMQExRyXc8aACHM7ChCWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggp6jSWHjbTG5L0ZeRH3czVhS8nZbHLLy8d21k/L/y9NZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNq0HXyKRvmP8OA8ux2FmJsJhSooutPG7mmzlcKXKvfEafFTUH3qTUUPHiZFPk6wzHXjLBkchtAxK1GGGsHuXEM=</c2pa:manifest></metadata></svg>
