@@ -51,7 +51,7 @@ module "eks" {
   endpoint_public_access                   = true
   endpoint_private_access                  = true
   enable_cluster_creator_admin_permissions = true
-  endpoint_public_access_cidrs             = ["0.0.0.0/0"]
+  endpoint_public_access_cidrs = var.cluster_endpoint_public_access_cidrs
 
   # Grant the configured developer IAM identity cluster-wide Kubernetes administrator access.
   access_entries = {
