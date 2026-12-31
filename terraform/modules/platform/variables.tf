@@ -42,3 +42,13 @@ variable "developer_iam_arn" {
   description = "IAM user or role ARN granted developer access to the EKS cluster"
   type        = string
 }
+
+variable "cluster_endpoint_public_access_cidrs" {
+  description = "CIDR ranges allowed to access the EKS public API endpoint"
+  type        = list(string)
+
+  validation {
+    condition     = length(var.cluster_endpoint_public_access_cidrs) > 0
+    error_message = "At least one allowed CIDR range must be specified."
+  }
+}
