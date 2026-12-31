@@ -8,7 +8,7 @@
 # Terraform variable files
 *.tfvars
 *.tfvars.json
-!terraform.tfvars
+!*.tfvars.example
 
 # Terraform crash logs
 crash.log
@@ -19,3 +19,32 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Terraform plan files
+*.tfplan
+*.plan
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Kubernetes configuration and credentials
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Log files
+*.log
